@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <base href="./" />
+  <title>Inventory Management System (Revamp)</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">GitHub Pages Edition</p>
+      <h1>Inventory Management System</h1>
+      <p class="subtitle">A fully client-side inventory app with analytics, restock logic, and persistent local storage.</p>
+    </div>
+    <button id="themeToggle" class="secondary-btn">Toggle Theme</button>
+  </header>
+
+  <main class="grid">
+    <section class="card kpis" aria-label="Dashboard metrics">
+      <article>
+        <p>Total Items</p>
+        <h2 id="kpiTotalItems">0</h2>
+      </article>
+      <article>
+        <p>Total Units</p>
+        <h2 id="kpiUnits">0</h2>
+      </article>
+      <article>
+        <p>Inventory Value</p>
+        <h2 id="kpiValue">$0.00</h2>
+      </article>
+      <article>
+        <p>Low Stock Alerts</p>
+        <h2 id="kpiLowStock">0</h2>
+      </article>
+    </section>
+
+    <section class="card">
+      <h3>Add / Update Item</h3>
+      <form id="inventoryForm" class="form-grid">
+        <label>
+          Item Name
+          <input required name="name" type="text" placeholder="Laptop" />
+        </label>
+        <label>
+          Category
+          <input required name="category" type="text" placeholder="Electronics" />
+        </label>
+        <label>
+          SKU
+          <input required name="sku" type="text" placeholder="ELEC-001" />
+        </label>
+        <label>
+          Quantity
+          <input required name="quantity" type="number" min="0" step="1" />
+        </label>
+        <label>
+          Unit Price ($)
+          <input required name="unitPrice" type="number" min="0" step="0.01" />
+        </label>
+        <label>
+          Reorder Level
+          <input required name="reorderLevel" type="number" min="0" step="1" />
+        </label>
+        <div class="actions">
+          <button type="submit">Save Item</button>
+          <button type="button" id="resetForm" class="secondary-btn">Clear</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h3>Inventory</h3>
+      <div class="toolbar">
+        <input id="searchInput" type="search" placeholder="Search by item, category, or SKU" />
+        <select id="categoryFilter">
+          <option value="all">All Categories</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Category</th>
+              <th>SKU</th>
+              <th>Quantity</th>
+              <th>Unit Price</th>
+              <th>Value</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="inventoryTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Quick Restock</h3>
+      <p>Increase quantity for low-stock items without opening the form.</p>
+      <ul id="restockList" class="restock-list"></ul>
+    </section>
+  </main>
+
+  <template id="rowTemplate">
+    <tr>
+      <td data-key="name"></td>
+      <td data-key="category"></td>
+      <td data-key="sku"></td>
+      <td data-key="quantity"></td>
+      <td data-key="unitPrice"></td>
+      <td data-key="value"></td>
+      <td data-key="status"></td>
+      <td class="row-actions">
+        <button data-action="edit" class="secondary-btn">Edit</button>
+        <button data-action="delete" class="danger-btn">Delete</button>
+      </td>
+    </tr>
+  </template>
+
+  <noscript>This app requires JavaScript to run.</noscript>
+  <script src="assets/app.js"></script>
+</body>
+</html>
